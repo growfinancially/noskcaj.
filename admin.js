@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("admin-login");
     const login = document.getElementById("login-panel");
@@ -14,8 +15,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let allOrders = [];
     let activeFilter = "Todos";
-    let searchTerm = "";
-
     const statuses = ["Pendente", "Em andamento", "Concluído"];
 
     function el(tag, className = "", text = "") {
@@ -36,51 +35,33 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderOrders() {
         ordersList.replaceChildren();
 
-        const filtered = allOrders.filter(order => {
-            const matchesStatus =
-                activeFilter === "Todos" || order.estado === activeFilter;
-
-            const content = [
-                order.nome,
-                order.email,
-                order.negocio,
-                order.servico,
-                order.mensagem
-            ].join(" ").toLowerCase();
-
-            return matchesStatus && content.includes(searchTerm);
-        });
+        const filtered = allOrders.filter(order =>
+            activeFilter === "Todos" || order.estado === activeFilter
+        );
 
         if (!filtered.length) {
-            ordersList.append(
-                el("div", "admin-card", "Não foram encontrados pedidos.")
-            );
+            ordersList.append(el("div", "admin-card", "Não foram encontrados pedidos."));
             return;
         }
 
         filtered.forEach(order => {
             const card = el("article", "admin-card order-card");
             const head = el("div", "order-head");
-            const title = el("h3", "", order.nome);
-            const status = el("span", "order-badge", order.estado);
-
-            head.append(title, status);
+            head.append(
+                el("h3", "", order.nome),
+                el("span", "order-badge", order.estado)
+            );
             card.append(head);
 
             const details = el("div", "order-info");
-
             details.append(
                 el("p", "", "Email: " + order.email),
                 el("p", "", "Negócio: " + (order.negocio || "Não indicado")),
                 el("p", "", "Serviço: " + order.servico),
                 el("p", "", "Mensagem: " + order.mensagem),
-                el(
-                    "p",
-                    "small-muted",
-                    "Recebido: " + new Date(order.created_at).toLocaleString("pt-PT")
-                )
+                el("p", "small-muted", "Recebido: " +
+                    new Date(order.created_at).toLocaleString("pt-PT"))
             );
-
             card.append(details);
 
             const controls = el("div", "order-controls");
@@ -98,7 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const save = el("button", "btn btn-dark btn-small", "Guardar alteração");
             save.type = "button";
-
             save.addEventListener("click", async () => {
                 save.disabled = true;
                 save.textContent = "A guardar...";
@@ -109,7 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     .eq("id", order.id);
 
                 if (error) {
-                    dashboardMessage.textContent = "Erro: " + error.message;
+                    dashboardMessage.textContent = "Erro ao atualizar: " + error.message;
                     save.disabled = false;
                     save.textContent = "Guardar alteração";
                     return;
@@ -119,14 +99,42 @@ document.addEventListener("DOMContentLoaded", () => {
                 dashboardMessage.textContent = "Estado atualizado com sucesso.";
             });
 
-            controls.append(label, save);
+            const remove = el("button", "btn btn-outline btn-small", "Eliminar pedido");
+            remove.type = "button";
+            remove.addEventListener("click", async () => {
+                const confirmed = window.confirm(
+                    "Tens a certeza de que queres eliminar o pedido de " +
+                    order.nome + "? Esta ação não pode ser desfeita."
+                );
+                if (!confirmed) return;
+
+                remove.disabled = true;
+                remove.textContent = "A eliminar...";
+
+                const { error } = await client
+                    .from("pedidos")
+                    .delete()
+                    .eq("id", order.id);
+
+                if (error) {
+                    dashboardMessage.textContent = "Erro ao eliminar: " + error.message;
+                    remove.disabled = false;
+                    remove.textContent = "Eliminar pedido";
+                    return;
+                }
+
+                await loadOrders();
+                dashboardMessage.textContent = "Pedido eliminado com sucesso.";
+            });
+
+            controls.append(label, save, remove);
             card.append(controls);
             ordersList.append(card);
         });
     }
 
     async function loadOrders() {
-        dashboardMessage.textContent = "A atualizar pedidos...";
+        dashboardMessage.textContent = "A carregar pedidos...";
 
         const { data, error } = await client
             .from("pedidos")
@@ -141,7 +149,6 @@ document.addEventListener("DOMContentLoaded", () => {
         allOrders = data || [];
         updateStats();
         renderOrders();
-
         dashboardMessage.textContent = "Pedidos atualizados.";
     }
 
@@ -150,16 +157,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const tools = el("div", "order-tools");
         tools.id = "order-tools";
-
-        const search = el("input", "order-search");
-        search.type = "search";
-        search.placeholder = "Pesquisar nome, email ou negócio...";
-
-        search.addEventListener("input", () => {
-            searchTerm = search.value.toLowerCase().trim();
-            renderOrders();
-        });
-
         const filters = el("div", "order-filters");
 
         ["Todos", ...statuses].forEach(value => {
@@ -168,27 +165,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 value === activeFilter ? "filter-btn active" : "filter-btn",
                 value
             );
-
             button.type = "button";
-
             button.addEventListener("click", () => {
                 activeFilter = value;
-
                 filters.querySelectorAll("button").forEach(btn => {
                     btn.classList.toggle("active", btn.textContent === value);
                 });
-
                 renderOrders();
             });
-
             filters.append(button);
         });
 
-        const refresh = el("button", "btn btn-outline refresh-orders", "↻ Atualizar pedidos");
-        refresh.type = "button";
-        refresh.addEventListener("click", loadOrders);
-
-        tools.append(search, filters, refresh);
+        tools.append(filters);
         dashboard.insertBefore(tools, ordersList);
     }
 
@@ -209,16 +197,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         login.hidden = true;
         dashboard.hidden = false;
-
         createTools();
         await loadOrders();
     }
 
     form.addEventListener("submit", async event => {
         event.preventDefault();
-
         message.textContent = "A validar acesso...";
-
         const data = new FormData(form);
 
         const { data: result, error } = await client.auth.signInWithPassword({
