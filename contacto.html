@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -26,33 +27,56 @@
 
 <main>
     <section class="page-hero wrap">
-        <p class="eyebrow">CONTACTO</p>
-        <h1>Conta-nos a tua<br><span>ideia.</span></h1>
-        <p class="lead">Partilha alguns detalhes sobre o projeto. Vamos analisar o teu pedido.</p>
+        <p class="eyebrow">VAMOS COMEÇAR</p>
+        <h1>O próximo projeto<br>começa com uma <span>ideia.</span></h1>
+        <p class="lead">
+            Conta-nos o que tens em mente. Vamos analisar a tua proposta
+            e entrar em contacto contigo.
+        </p>
     </section>
 
     <section class="wrap contact-layout">
-        <div>
-            <h2>Vamos conversar<br>sobre o teu projeto.</h2>
-            <p>Preenche o formulário com a informação inicial.</p>
+        <div class="contact-intro">
+            <p class="eyebrow">FALA CONNOSCO</p>
+            <h2>Vamos dar forma<br>à tua ideia.</h2>
+            <p>
+                Seja um novo negócio, uma marca ou um projeto digital,
+                estamos prontos para conhecer a tua ideia.
+            </p>
+
+            <div class="contact-note">
+                <strong>Como funciona?</strong>
+                <p>1. Envias o teu pedido.</p>
+                <p>2. Analisamos os detalhes.</p>
+                <p>3. Entramos em contacto contigo.</p>
+            </div>
+
             <p class="small-muted">
-                Os teus dados serão utilizados para analisar e responder ao pedido.
+                A informação enviada será utilizada para analisar e responder
+                ao teu pedido.
             </p>
         </div>
 
         <form id="project-form" class="contact-form">
+            <div class="form-heading">
+                <h2>Pedido de orçamento</h2>
+                <p>Preenche os campos abaixo.</p>
+            </div>
+
             <label>
                 Nome
-                <input name="name" required autocomplete="name" placeholder="O teu nome">
+                <input name="name" required autocomplete="name"
+                    placeholder="O teu nome">
             </label>
 
             <label>
                 Email
-                <input name="email" type="email" required autocomplete="email" placeholder="nome@exemplo.com">
+                <input name="email" type="email" required autocomplete="email"
+                    placeholder="nome@exemplo.com">
             </label>
 
             <label>
-                Nome do negócio (opcional)
+                Nome do negócio <span>(opcional)</span>
                 <input name="business" placeholder="Nome da marca ou negócio">
             </label>
 
@@ -69,8 +93,9 @@
             </label>
 
             <label>
-                Fala-nos um pouco do projeto
-                <textarea name="message" rows="5" required placeholder="O que precisas? Qual é o objetivo?"></textarea>
+                Fala-nos sobre o projeto
+                <textarea name="message" rows="5" required
+                    placeholder="Explica-nos o que precisas e o que gostarias de alcançar..."></textarea>
             </label>
 
             <button class="btn btn-dark btn-submit" type="submit">
