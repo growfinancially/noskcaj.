@@ -1,1 +1,106 @@
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Administração — noskcaj</title><link rel="stylesheet" href="style.css"><script src="admin.js" defer></script></head><body class="admin-page"><header class="site-header"><a class="brand" href="index.html">noskcaj<span>.</span></a><a class="btn btn-outline btn-small" href="index.html">Voltar ao site ↗</a></header><main class="wrap admin-wrap"><section class="page-hero"><p class="eyebrow">ÁREA PRIVADA · DEMONSTRAÇÃO</p><h1>Painel de<br><span>administração.</span></h1><p class="lead">Área de gestão visual da noskcaj.</p></section><section id="login-panel" class="admin-card"><h2>Entrar como administrador</h2><p>Esta versão é apenas uma demonstração visual. Não coloques uma palavra-passe real.</p><form id="admin-login"><label>Utilizador<input name="username" required placeholder="admin"></label><label>Palavra-passe<input name="password" type="password" required placeholder="Qualquer palavra-passe de teste"></label><button class="btn btn-dark" type="submit">Entrar no painel ↗</button></form><p id="login-message" class="small-muted" aria-live="polite"></p></section><section id="dashboard" hidden><div class="admin-top"><div><p class="eyebrow">PAINEL</p><h2>Bem-vindo à administração.</h2></div><button id="logout" class="btn btn-outline">Terminar sessão</button></div><div class="admin-stats"><div class="stat"><span>Estado do website</span><strong>Demonstração</strong></div><div class="stat"><span>Páginas</span><strong>6</strong></div><div class="stat"><span>Pedidos recebidos</span><strong>0</strong></div></div><div class="admin-card"><h3>Gestão do website</h3><p>Atalhos para as páginas que podes rever e atualizar manualmente nos ficheiros do projeto.</p><div class="admin-links"><a class="btn btn-light" href="servicos.html">Ver serviços ↗</a><a class="btn btn-light" href="projetos.html">Ver projetos ↗</a><a class="btn btn-light" href="contacto.html">Ver formulário ↗</a></div></div><div class="admin-card"><h3>Próximo passo: ativar administração real</h3><p>Para gerir pedidos, editar conteúdos e ter login privado a sério, será necessário ligar o site a uma base de dados e autenticação segura. O GitHub Pages sozinho não protege esta área nem recebe formulários.</p></div></section></main></body></html>
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administração — noskcaj.</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="admin.js" defer></script>
+</head>
+
+<body class="admin-page">
+
+<header class="site-header">
+    <a class="brand" href="index.html">noskcaj<span>.</span></a>
+    <a class="btn btn-outline btn-small" href="index.html">Voltar ao site ↗</a>
+</header>
+
+<main class="wrap admin-wrap">
+
+    <section class="page-hero">
+        <p class="eyebrow">ÁREA PRIVADA</p>
+        <h1>Painel de<br><span>administração.</span></h1>
+        <p class="lead">Consulta e gere os pedidos recebidos pela noskcaj.</p>
+    </section>
+
+    <section id="login-panel" class="admin-card">
+        <h2>Entrar como administrador</h2>
+        <p>Utiliza o email e a palavra-passe da tua conta.</p>
+
+        <form id="admin-login">
+
+            <label>
+                Email
+                <input
+                    name="email"
+                    type="email"
+                    required
+                    autocomplete="username"
+                    placeholder="O teu email">
+            </label>
+
+            <label>
+                Palavra-passe
+                <input
+                    name="password"
+                    type="password"
+                    required
+                    autocomplete="current-password"
+                    placeholder="A tua palavra-passe">
+            </label>
+
+            <button class="btn btn-dark" type="submit">
+                Entrar no painel ↗
+            </button>
+
+        </form>
+
+        <p id="login-message" class="small-muted" role="status"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+
+        <div class="admin-top">
+            <div>
+                <p class="eyebrow">PAINEL</p>
+                <h2>Pedidos recebidos</h2>
+            </div>
+
+            <button id="logout" class="btn btn-outline" type="button">
+                Terminar sessão
+            </button>
+        </div>
+
+        <p id="dashboard-message" class="small-muted" role="status"></p>
+
+        <div class="admin-stats">
+
+            <div class="stat">
+                <span>Total de pedidos</span>
+                <strong id="total-count">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Pendentes</span>
+                <strong id="pending-count">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Concluídos</span>
+                <strong id="done-count">0</strong>
+            </div>
+
+        </div>
+
+        <div id="orders-list"></div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
