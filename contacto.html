@@ -1,1 +1,97 @@
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contacto — noskcaj</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head><body><header class="site-header"><a class="brand" href="index.html">noskcaj<span>.</span></a><button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Início</a><a href="servicos.html">Serviços</a><a href="projetos.html">Projetos</a><a href="sobre.html">Sobre</a><a class="nav-cta active" href="contacto.html">Pedir orçamento ↗</a></nav></header><main><section class="page-hero wrap"><p class="eyebrow">CONTACTO</p><h1>Conta-nos a tua<br><span>ideia.</span></h1><p class="lead">Partilha alguns detalhes sobre o projeto. Vamos organizar a informação para poderes enviar o pedido.</p></section><section class="wrap contact-layout"><div><h2>Vamos conversar<br>sobre o teu projeto.</h2><p>Preenche o formulário com a informação inicial. Os campos assinalados são obrigatórios.</p><p class="small-muted">Nesta demonstração, o formulário prepara um resumo no teu dispositivo. Ainda não envia nem guarda pedidos num servidor.</p></div><form id="project-form" class="contact-form"><label>Nome<input name="name" required autocomplete="name" placeholder="O teu nome"></label><label>Email<input name="email" type="email" required autocomplete="email" placeholder="nome@exemplo.com"></label><label>Nome do negócio (opcional)<input name="business" placeholder="Nome da marca ou negócio"></label><label>Serviço pretendido<select name="service" required><option value="">Selecionar serviço</option><option>Web design</option><option>Identidade visual</option><option>Redes sociais</option><option>Edição de vídeo</option><option>Não tenho a certeza</option></select></label><label>Fala-nos um pouco do projeto<textarea name="message" rows="5" required placeholder="O que precisas? Qual é o objetivo?"></textarea></label><button class="btn btn-dark btn-submit" type="submit">Preparar pedido <span>↗</span></button><div id="form-result" class="form-result" hidden></div></form></section></main><footer class="footer"><div class="wrap footer-inner"><a class="brand" href="index.html">noskcaj<span>.</span></a><p>Estúdio digital independente · Portugal</p><div><a href="privacidade.html">Privacidade</a><a href="admin.html">Administração</a></div><small>© <span id="year"></span> noskcaj.</small></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto — noskcaj.</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+<header class="site-header">
+    <a class="brand" href="index.html">noskcaj<span>.</span></a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="servicos.html">Serviços</a>
+        <a href="projetos.html">Projetos</a>
+        <a href="sobre.html">Sobre</a>
+        <a class="nav-cta active" href="contacto.html">Pedir orçamento ↗</a>
+    </nav>
+</header>
+
+<main>
+    <section class="page-hero wrap">
+        <p class="eyebrow">CONTACTO</p>
+        <h1>Conta-nos a tua<br><span>ideia.</span></h1>
+        <p class="lead">Partilha alguns detalhes sobre o projeto. Vamos analisar o teu pedido.</p>
+    </section>
+
+    <section class="wrap contact-layout">
+        <div>
+            <h2>Vamos conversar<br>sobre o teu projeto.</h2>
+            <p>Preenche o formulário com a informação inicial.</p>
+            <p class="small-muted">
+                Os teus dados serão utilizados para analisar e responder ao pedido.
+            </p>
+        </div>
+
+        <form id="project-form" class="contact-form">
+            <label>
+                Nome
+                <input name="name" required autocomplete="name" placeholder="O teu nome">
+            </label>
+
+            <label>
+                Email
+                <input name="email" type="email" required autocomplete="email" placeholder="nome@exemplo.com">
+            </label>
+
+            <label>
+                Nome do negócio (opcional)
+                <input name="business" placeholder="Nome da marca ou negócio">
+            </label>
+
+            <label>
+                Serviço pretendido
+                <select name="service" required>
+                    <option value="">Selecionar serviço</option>
+                    <option>Web design</option>
+                    <option>Identidade visual</option>
+                    <option>Redes sociais</option>
+                    <option>Edição de vídeo</option>
+                    <option>Não tenho a certeza</option>
+                </select>
+            </label>
+
+            <label>
+                Fala-nos um pouco do projeto
+                <textarea name="message" rows="5" required placeholder="O que precisas? Qual é o objetivo?"></textarea>
+            </label>
+
+            <button class="btn btn-dark btn-submit" type="submit">
+                Enviar pedido <span>↗</span>
+            </button>
+
+            <div id="form-result" class="form-result" hidden></div>
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wrap footer-inner">
+        <a class="brand" href="index.html">noskcaj<span>.</span></a>
+        <p>Estúdio digital independente · Portugal</p>
+        <div>
+            <a href="privacidade.html">Privacidade</a>
+            <a href="admin.html">Administração</a>
+        </div>
+        <small>© <span id="year"></span> noskcaj.</small>
+    </div>
+</footer>
+</body>
+</html>
