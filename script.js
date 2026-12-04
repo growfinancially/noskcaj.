@@ -1,1 +1,92 @@
-document.addEventListener("DOMContentLoaded",()=>{const toggle=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");if(toggle&&nav){toggle.addEventListener("click",()=>{const open=nav.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.textContent=open?"×":"☰"});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");toggle.setAttribute("aria-expanded","false");toggle.textContent="☰"}))}const year=document.getElementById("year");if(year)year.textContent=new Date().getFullYear();const form=document.getElementById("project-form"),result=document.getElementById("form-result");if(form&&result){const params=new URLSearchParams(location.search),wanted=params.get("servico");if(wanted){const select=form.elements.service;for(const option of select.options)if(option.text.toLowerCase()===wanted.toLowerCase())select.value=option.value}form.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),summary=["PEDIDO DE PROJETO — NOSKCAJ","Nome: "+d.get("name"),"Email: "+d.get("email"),"Negócio: "+(d.get("business")||"Não indicado"),"Serviço: "+d.get("service"),"Mensagem: "+d.get("message")].join("\\n");result.hidden=false;result.replaceChildren();const h=document.createElement("strong");h.textContent="Resumo preparado.";const p=document.createElement("p");p.textContent="Esta versão não envia nem guarda o pedido. Copia o resumo e guarda-o para o enviares manualmente.";const pre=document.createElement("pre");pre.textContent=summary;const b=document.createElement("button");b.type="button";b.textContent="Copiar resumo";b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(summary);b.textContent="Copiado!"}catch{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleciona e copia"}});result.append(h,p,pre,b);result.scrollIntoView({behavior:"smooth",block:"nearest"})})}});
+document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav");
+
+    if (toggle && nav) {
+        toggle.addEventListener("click", () => {
+            const open = nav.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", String(open));
+            toggle.textContent = open ? "×" : "☰";
+        });
+
+        nav.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                nav.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+                toggle.textContent = "☰";
+            });
+        });
+    }
+
+    const year = document.getElementById("year");
+    if (year) year.textContent = new Date().getFullYear();
+
+    const form = document.getElementById("project-form");
+    const result = document.getElementById("form-result");
+
+    if (!form || !result) return;
+
+    const params = new URLSearchParams(location.search);
+    const wanted = params.get("servico");
+
+    if (wanted) {
+        for (const option of form.elements.service.options) {
+            if (option.text.toLowerCase() === wanted.toLowerCase()) {
+                form.elements.service.value = option.value;
+            }
+        }
+    }
+
+    form.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        if (!form.reportValidity()) return;
+
+        const button = form.querySelector('button[type="submit"]');
+        const data = new FormData(form);
+
+        button.disabled = true;
+        button.textContent = "A enviar...";
+
+        result.hidden = false;
+        result.textContent = "A enviar o teu pedido...";
+
+        try {
+            if (!window.supabase) {
+                throw new Error("Não foi possível carregar o serviço. Tenta novamente.");
+            }
+
+            const client = window.supabase.createClient(
+                window.NOSKCAJ_SUPABASE_URL,
+                window.NOSKCAJ_SUPABASE_KEY
+            );
+
+            const { error } = await client
+                .from("pedidos")
+                .insert({
+                    nome: String(data.get("name")).trim(),
+                    email: String(data.get("email")).trim(),
+                    negocio: String(data.get("business") || "").trim() || null,
+                    servico: String(data.get("service")),
+                    mensagem: String(data.get("message")).trim(),
+                    estado: "Pendente"
+                });
+
+            if (error) throw error;
+
+            result.textContent =
+                "Pedido enviado com sucesso! Obrigado pelo contacto. A equipa da noskcaj irá analisar o teu pedido.";
+
+            form.reset();
+
+        } catch (error) {
+            console.error(error);
+            result.textContent =
+                "Não foi possível enviar o pedido. Verifica a ligação e tenta novamente.";
+        }
+
+        button.disabled = false;
+        button.innerHTML = 'Enviar pedido <span>↗</span>';
+        result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+});
