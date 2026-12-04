@@ -156,3 +156,217 @@
         width: 100%;
     }
 }
+/* ===== NOVO VISUAL DO PAINEL NOSKCAJ ===== */
+
+.admin-page {
+    background: #f5f5f5;
+    color: #171717;
+}
+
+.admin-wrap {
+    max-width: 1100px;
+    padding-top: 45px;
+    padding-bottom: 70px;
+}
+
+.admin-page .page-hero {
+    margin-bottom: 35px;
+}
+
+.admin-page .page-hero h1 {
+    font-size: clamp(38px, 6vw, 58px);
+    letter-spacing: -2px;
+}
+
+.admin-page .page-hero h1 span {
+    color: #777;
+}
+
+.admin-page .admin-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.035);
+}
+
+.admin-page .admin-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-page .admin-top h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+.admin-page .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 25px 0 30px;
+}
+
+.admin-page .stat {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 15px;
+    padding: 23px;
+}
+
+.admin-page .stat span {
+    display: block;
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.admin-page .stat strong {
+    font-size: 34px;
+    letter-spacing: -1px;
+}
+
+.admin-page .order-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.admin-page .filter-btn {
+    background: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-page .filter-btn.active {
+    background: #171717;
+    color: #fff;
+    border-color: #171717;
+}
+
+.admin-page .order-card {
+    padding: 25px;
+}
+
+.admin-page .order-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 17px;
+    margin-bottom: 18px;
+}
+
+.admin-page .order-head h3 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.admin-page .order-badge {
+    background: #eee;
+    color: #333;
+    border-radius: 30px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.admin-page .order-info {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.admin-page .order-info p {
+    margin: 8px 0;
+}
+
+.admin-page .order-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eee;
+}
+
+.admin-page .order-controls label {
+    flex: 1 1 180px;
+}
+
+.admin-page .order-status {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 9px;
+    background: #fafafa;
+}
+
+.admin-page .btn {
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.admin-page .btn-dark {
+    background: #171717;
+    color: #fff;
+}
+
+.admin-page .btn-outline {
+    background: #fff;
+    color: #171717;
+    border: 1px solid #ccc;
+}
+
+.admin-page button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.admin-page .small-muted {
+    color: #777;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .admin-page .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .admin-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-page .order-head {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-page .order-controls {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-page .order-controls .btn {
+        width: 100%;
+    }
+
+    .admin-page .admin-card {
+        padding: 19px;
+    }
+}
