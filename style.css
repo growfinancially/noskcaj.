@@ -107,3 +107,86 @@ body:not(.admin-page) .contact-form input,body:not(.admin-page) .contact-form se
 body:not(.admin-page) .footer{padding:22px 0}
 body:not(.admin-page) .footer-inner{gap:14px}
 @media(max-width:760px){body:not(.admin-page) .hero{padding-top:58px;padding-bottom:45px}body:not(.admin-page) .section{padding:42px 0}body:not(.admin-page) .page-hero{padding-top:45px;padding-bottom:22px}body:not(.admin-page) .service-card{min-height:145px}body:not(.admin-page) .contact-form{padding:18px}}
+
+
+/* ===== IDENTIDADE VISUAL ROXO + CINZENTO — NOSKCAJ ===== */
+:root{
+ --ink:#24212e;--muted:#777383;--line:#e7e3ef;--paper:#f7f6fa;--soft:#efedf5;--white:#fff;
+ --purple:#7654e8;--purple-dark:#5c3cc7;--purple-light:#eee9ff;--charcoal:#24212e;
+}
+body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+.site-header{background:rgba(250,249,253,.92);border-bottom:1px solid #e8e4f0;box-shadow:0 4px 24px rgba(37,25,73,.035)}
+.brand{color:#282333;letter-spacing:-1.9px}
+.brand span{color:var(--purple)}
+.nav{gap:32px}
+.nav>a:not(.nav-cta){color:#777181;transition:color .2s}
+.nav>a.active,.nav>a:hover,.footer-inner a:hover{color:var(--purple)}
+.nav-cta,.btn-dark{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff!important;box-shadow:0 7px 18px rgba(92,60,199,.16)}
+.nav-cta:hover,.btn-dark:hover{background:#4930a8;border-color:#4930a8;box-shadow:0 10px 24px rgba(92,60,199,.23);transform:translateY(-2px)}
+.menu-toggle{background:#fff;border-color:#e4def1;color:var(--purple-dark)}
+.hero{position:relative}
+.hero:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;right:3%;top:20px;border-radius:50%;background:radial-gradient(circle,rgba(118,84,232,.13),rgba(118,84,232,0) 70%);pointer-events:none}
+.eyebrow{color:var(--purple-dark)}
+.hero h1 span,.page-hero h1 span,.legal h1 span{color:var(--purple)}
+.lead{color:#716d7c}
+.dot{background:var(--purple)}
+.btn{border-radius:9px;transition:transform .22s,box-shadow .22s,background .22s,border-color .22s}
+.btn-light,.btn-outline{background:#fff;border-color:#ddd7eb;color:#393347}
+.btn-light:hover,.btn-outline:hover{background:var(--purple-light);border-color:#c8b9ff;color:var(--purple-dark);transform:translateY(-2px)}
+.band{background:#eeebf5;border-color:#e3deed}
+.band-inner>span,.number{color:var(--purple-dark)}
+.text-link{border-color:#b9a9ef;color:var(--purple-dark)}
+.section-head h2,.dark-inner h2,.about-layout h2{color:#282333}
+.service-card{background:linear-gradient(145deg,#fff 0%,#fbfaff 100%);border:1px solid #e6e1f0;border-radius:13px;box-shadow:0 5px 18px rgba(41,28,78,.035);transition:transform .25s,border-color .25s,box-shadow .25s}
+.service-card:hover{transform:translateY(-6px);border-color:#b8a7f4;box-shadow:0 16px 34px rgba(73,48,168,.11)}
+.service-card h3{color:#302a3e}
+.service-card p,.project p,.detail p,.about-layout p,.note-box p{color:#777383}
+.card-arrow{color:var(--purple);transition:transform .2s}
+.service-card:hover .card-arrow{transform:translate(3px,-3px)}
+.dark-section{background:radial-gradient(ellipse at 85% 15%,rgba(118,84,232,.28),transparent 40%),linear-gradient(120deg,#211e2c,#30264b);color:#fff}
+.dark-inner .eyebrow{color:#c8baff}
+.btn-white{color:#4d34a9;background:#fff;border-color:#fff;border-radius:9px}
+.btn-white:hover{background:#eee9ff;color:#40299a}
+.footer{border-color:#e5e0ed;background:#f4f2f8}
+.footer-inner p,.footer-inner small,.footer-inner div{color:#777383}
+.footer-inner a:hover{color:var(--purple-dark)}
+.page-hero h1,.hero h1,.legal h1{color:#282333}
+.detail{border-color:#e5e0ed}
+.detail h2{color:#302a3e}
+.note-box{background:linear-gradient(135deg,#efebfa,#f7f5fb);border:1px solid #e3dcf2;border-radius:14px}
+.project-grid .admin-card,.project .admin-card{border:1px solid #e7e2ef;border-radius:14px;background:#fff;box-shadow:0 8px 26px rgba(40,28,75,.045);transition:transform .22s,box-shadow .22s}
+.project-grid .admin-card:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(73,48,168,.1)}
+.project h2{color:#302a3e}
+.contact-intro h2{color:#302a3e}
+.contact-note,.privacy-intro,.privacy-contact{background:#efebf7;border:1px solid #e4def1;border-radius:13px}
+.contact-form{background:#fff;border:1px solid #e5e0ed;border-radius:15px;box-shadow:0 14px 38px rgba(40,28,75,.06)}
+.contact-form input,.contact-form select,.contact-form textarea,.admin-card input{border:1px solid #e3deeb;background:#faf9fc;border-radius:8px;color:#292536;transition:border-color .2s,box-shadow .2s,background .2s}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus,.admin-card input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(118,84,232,.12);background:#fff}
+.form-result{background:#f0ecfa;border-color:#ded5f5;border-radius:9px}
+.legal h2,.privacy-item h2{color:#302a3e}
+.legal p,.privacy-item p{color:#716d7c}
+.privacy-item{border-color:#e5e0ed}
+.admin-page{background:#f5f3f9;color:#292536}
+.admin-page .site-header{background:rgba(250,249,253,.95)}
+.admin-page .page-hero h1 span{color:var(--purple)}
+.admin-page .eyebrow{color:var(--purple-dark)}
+.admin-page .admin-card,.admin-page .stat,.admin-page .order-card{background:#fff;border:1px solid #e6e1ef;border-radius:14px;box-shadow:0 8px 24px rgba(40,28,75,.045)}
+.admin-page .admin-stats .stat strong{color:var(--purple-dark)}
+.admin-page .filter-btn{border-color:#e1dbea;color:#514b5d;background:#fff;border-radius:9px}
+.admin-page .filter-btn:hover,.admin-page .filter-btn.active{background:var(--purple-dark);border-color:var(--purple-dark);color:#fff}
+.admin-page .order-badge{background:#eee9fb;color:#5538b5}
+.admin-page .order-status{border-color:#e1dbea;background:#faf9fc;border-radius:8px}
+.admin-page .btn-outline{background:#fff;color:var(--purple-dark);border-color:#d8cfee}
+.admin-page .btn-outline:hover{background:#eee9ff}
+.order-search{border-color:#e1dbea;border-radius:9px;background:#fff}
+.order-search:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(118,84,232,.1)}
+@media(max-width:760px){
+ .site-header{background:rgba(250,249,253,.97)}
+ .nav{background:#fbfaff;border-color:#e8e2f1;box-shadow:0 12px 24px rgba(40,28,75,.07)}
+ .hero:before{width:250px;height:250px;right:-80px;top:15px}
+ .service-card:hover{transform:translateY(-3px)}
+ .dark-section{background:linear-gradient(145deg,#211e2c,#30264b)}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
