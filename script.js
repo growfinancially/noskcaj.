@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("project-form");
     const result = document.getElementById("form-result");
 
-    if (form && result) {
+    if (!form || !result) return;
 
     const params = new URLSearchParams(location.search);
     const wanted = params.get("servico");
@@ -89,36 +89,4 @@ document.addEventListener("DOMContentLoaded", () => {
         button.innerHTML = 'Enviar pedido <span>↗</span>';
         result.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-    }
-
-    const scene = document.querySelector(".hero-visual");
-    if (scene && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const objects = scene.querySelectorAll("[data-depth]");
-      let frame = 0;
-      scene.addEventListener("pointermove", event => {
-        const rect=scene.getBoundingClientRect();
-        const x=(event.clientX-rect.left)/rect.width-.5;
-        const y=(event.clientY-rect.top)/rect.height-.5;
-        cancelAnimationFrame(frame);
-        frame=requestAnimationFrame(()=>{
-          objects.forEach(object=>{
-            const depth=Number(object.dataset.depth||10);
-            object.style.translate=`${x*depth}px ${y*depth}px`;
-          });
-          const sculpture=scene.querySelector(".metal-sculpture");
-          if(sculpture) sculpture.style.transform=`translate(calc(-50% + ${x*10}px),calc(-50% + ${y*10}px)) rotateX(${-y*13-13}deg) rotateY(${x*18-22}deg)`;
-        });
-      });
-      scene.addEventListener("pointerleave",()=>{
-        scene.querySelectorAll("[data-depth]").forEach(object=>object.style.translate="");
-        const sculpture=scene.querySelector(".metal-sculpture");
-        if(sculpture) sculpture.style.transform="";
-      });
-    }
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const items=document.querySelectorAll(".service-card,.project,.detail,.contact-form");
-      items.forEach(item=>item.classList.add("reveal-ready"));
-      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("revealed");observer.unobserve(entry.target);}}),{threshold:.12});
-      items.forEach(item=>observer.observe(item));
-    }
 });
