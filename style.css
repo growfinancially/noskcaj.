@@ -521,3 +521,98 @@
         font-size: 34px;
     }
 }
+/* POLÍTICA DE PRIVACIDADE */
+
+.privacy-page {
+    padding-bottom: 90px;
+}
+
+.privacy-intro {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    padding: 25px 30px;
+    background: #f3f3f3;
+    border-radius: 12px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.privacy-content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.privacy-item {
+    display: grid;
+    grid-template-columns: 55px 1fr;
+    gap: 20px;
+    padding: 30px 0;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.privacy-item > span {
+    font-size: 13px;
+    color: #999;
+    font-weight: 600;
+    padding-top: 5px;
+}
+
+.privacy-item h2 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.privacy-item p {
+    color: #777;
+    line-height: 1.8;
+    margin: 0;
+    font-size: 15px;
+}
+
+.privacy-contact {
+    max-width: 850px;
+    margin: 65px auto 0;
+    padding: 40px;
+    background: #f3f3f3;
+    border-radius: 14px;
+}
+
+.privacy-contact h2 {
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.privacy-contact p {
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+@media (max-width: 600px) {
+    .privacy-page {
+        padding-bottom: 60px;
+    }
+
+    .privacy-item {
+        grid-template-columns: 35px 1fr;
+        gap: 12px;
+        padding: 24px 0;
+    }
+
+    .privacy-item h2 {
+        font-size: 18px;
+    }
+
+    .privacy-item p {
+        font-size: 14px;
+    }
+
+    .privacy-intro,
+    .privacy-contact {
+        padding: 22px;
+    }
+
+    .privacy-contact {
+        margin-top: 40px;
+    }
+}
