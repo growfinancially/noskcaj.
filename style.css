@@ -315,3 +315,8 @@ button:disabled{opacity:.65;cursor:wait}
 .privacy-ack{display:flex!important;grid-template-columns:auto 1fr;align-items:flex-start;gap:10px!important;font-size:12px!important;line-height:1.5}
 .privacy-ack input[type="checkbox"]{width:17px!important;height:17px;flex:0 0 17px;margin:2px 0 0!important;accent-color:#7050c8}
 .privacy-ack a{color:#5636a8;text-decoration:underline;text-underline-offset:3px}
+
+
+/* Ações claras nos cartões da página inicial */
+.card-action{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:9px 12px;border:1px solid #7050c8;color:#5636a8;font-size:12px;font-weight:700;letter-spacing:.1px}
+.service-card:hover .card-action{background:#7050c8;color:#fff}
