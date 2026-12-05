@@ -872,3 +872,12 @@ body{
   linear-gradient(155deg,#30363e 0%,#353c44 38%,#2d333b 72%,#292f36 100%)!important;
  background-attachment:fixed!important;
 }
+
+
+/* ===== FUNDO GRAFITE OPACO ===== */
+html{background:#30353b!important}
+body{
+ background:#30353b!important;
+ background-image:none!important;
+ background-attachment:initial!important;
+}
