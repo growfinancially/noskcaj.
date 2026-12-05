@@ -8,6 +8,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const ordersList = document.getElementById("orders-list");
     const dashboardMessage = document.getElementById("dashboard-message");
 
+    if (!window.supabase || !window.NOSKCAJ_SUPABASE_URL || !window.NOSKCAJ_SUPABASE_KEY) {
+        message.textContent = "Não foi possível carregar o serviço de administração. Atualiza a página e tenta novamente.";
+        const submit = form.querySelector('button[type="submit"]');
+        if (submit) submit.disabled = true;
+        return;
+    }
+
     const client = window.supabase.createClient(
         window.NOSKCAJ_SUPABASE_URL,
         window.NOSKCAJ_SUPABASE_KEY
