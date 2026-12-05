@@ -3,616 +3,81 @@
 @media(max-width:760px){.site-header{height:70px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;padding:18px 24px 24px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:8px}.nav.open{display:flex}.nav>a:not(.nav-cta){padding:10px 4px}.nav-cta{text-align:center}.hero{padding-top:85px;padding-bottom:75px;min-height:0}.hero h1,.page-hero h1,.legal h1{letter-spacing:-2.8px}.lead{font-size:16px}.hero-note{margin-top:55px}.band-inner{padding:28px 0;align-items:flex-start;flex-direction:column;gap:12px}.section{padding:75px 0}.section-head{align-items:flex-start;flex-direction:column;gap:22px}.service-grid{grid-template-columns:1fr 1fr}.service-card{min-height:220px;padding:19px}.service-card h3{font-size:18px;margin-top:35px}.dark-section{padding:70px 0}.page-hero{padding-top:75px;padding-bottom:45px}.detail{grid-template-columns:1fr;gap:15px;padding:32px 0}.detail h2{font-size:27px}.project-grid{grid-template-columns:1fr;gap:35px}.project-art{height:230px}.about-layout,.contact-layout{grid-template-columns:1fr;gap:25px;padding-bottom:75px}.footer-inner{gap:12px}.footer-inner div{margin-left:0;width:100%}.footer-inner small{width:100%}.admin-stats{grid-template-columns:1fr}.admin-top{align-items:flex-start;gap:15px;flex-direction:column}.admin-card{padding:21px}}
 @media(max-width:420px){.wrap{width:calc(100% - 36px)}.service-grid{grid-template-columns:1fr}.service-card{min-height:190px}.actions .btn{width:100%}.btn{min-height:48px}.project-art{height:210px}}
 /* PAINEL DE ADMINISTRAÇÃO — MELHORADO */
-
-.order-tools {
-    display: grid;
-    gap: 18px;
-    margin: 30px 0;
-}
-
-.order-search {
-    width: 100%;
-    padding: 16px 18px;
-    border: 1px solid #dedede;
-    border-radius: 8px;
-    background: #fff;
-    font: inherit;
-    outline: none;
-}
-
-.order-search:focus {
-    border-color: #222;
-}
-
-.order-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.filter-btn {
-    padding: 11px 17px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    background: white;
-    color: #333;
-    cursor: pointer;
-    font: inherit;
-    transition: .2s;
-}
-
-.filter-btn:hover,
-.filter-btn.active {
-    background: #171717;
-    border-color: #171717;
-    color: white;
-}
-
-.refresh-orders {
-    justify-self: start;
-    cursor: pointer;
-}
-
-.order-card {
-    display: grid;
-    gap: 18px;
-    margin-bottom: 18px;
-    padding: 24px;
-    border: 1px solid #e8e8e8;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 5px 20px rgba(0,0,0,.035);
-}
-
-.order-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.order-head h3 {
-    margin: 0;
-    font-size: 20px;
-}
-
-.order-badge {
-    padding: 7px 12px;
-    border-radius: 30px;
-    background: #f0f0f0;
-    color: #333;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.order-info {
-    display: grid;
-    gap: 8px;
-}
-
-.order-info p {
-    margin: 0;
-    color: #555;
-    font-size: 14px;
-    line-height: 1.6;
-    overflow-wrap: anywhere;
-}
-
-.order-controls {
-    display: flex;
-    align-items: end;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-top: 15px;
-    border-top: 1px solid #eee;
-}
-
-.order-controls label {
-    display: grid;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-}
-
-.order-status {
-    min-width: 190px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 7px;
-    background: white;
-    font: inherit;
-}
-
-.order-controls button {
-    cursor: pointer;
-}
-
-.order-controls button:disabled {
-    opacity: .6;
-    cursor: wait;
-}
-
-@media (max-width: 600px) {
-    .order-card {
-        padding: 18px;
-    }
-
-    .order-filters {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .filter-btn {
-        width: 100%;
-    }
-
-    .order-controls {
-        display: grid;
-    }
-
-    .order-status,
-    .order-controls button {
-        width: 100%;
-    }
-}
+.order-tools{display:grid;gap:18px;margin:30px 0}.order-search{width:100%;padding:16px 18px;border:1px solid #dedede;border-radius:8px;background:#fff;font:inherit;outline:none}.order-search:focus{border-color:#222}.order-filters{display:flex;flex-wrap:wrap;gap:10px}.filter-btn{padding:11px 17px;border:1px solid #ddd;border-radius:7px;background:white;color:#333;cursor:pointer;font:inherit;transition:.2s}.filter-btn:hover,.filter-btn.active{background:#171717;border-color:#171717;color:white}.refresh-orders{justify-self:start;cursor:pointer}.order-card{display:grid;gap:18px;margin-bottom:18px;padding:24px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;box-shadow:0 5px 20px rgba(0,0,0,.035)}.order-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}.order-head h3{margin:0;font-size:20px}.order-badge{padding:7px 12px;border-radius:30px;background:#f0f0f0;color:#333;font-size:12px;font-weight:700}.order-info{display:grid;gap:8px}.order-info p{margin:0;color:#555;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.order-controls{display:flex;align-items:end;flex-wrap:wrap;gap:12px;padding-top:15px;border-top:1px solid #eee}.order-controls label{display:grid;gap:8px;font-size:13px;font-weight:700}.order-status{min-width:190px;padding:12px;border:1px solid #ddd;border-radius:7px;background:white;font:inherit}.order-controls button{cursor:pointer}.order-controls button:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.order-card{padding:18px}.order-filters{display:grid;grid-template-columns:1fr 1fr}.filter-btn{width:100%}.order-controls{display:grid}.order-status,.order-controls button{width:100%}}
 /* ===== NOVO VISUAL DO PAINEL NOSKCAJ ===== */
-
-.admin-page {
-    background: #f5f5f5;
-    color: #171717;
-}
-
-.admin-wrap {
-    max-width: 1100px;
-    padding-top: 45px;
-    padding-bottom: 70px;
-}
-
-.admin-page .page-hero {
-    margin-bottom: 35px;
-}
-
-.admin-page .page-hero h1 {
-    font-size: clamp(38px, 6vw, 58px);
-    letter-spacing: -2px;
-}
-
-.admin-page .page-hero h1 span {
-    color: #777;
-}
-
-.admin-page .admin-card {
-    background: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 16px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 5px 20px rgba(0,0,0,.035);
-}
-
-.admin-page .admin-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-}
-
-.admin-page .admin-top h2 {
-    font-size: 30px;
-    letter-spacing: -1px;
-}
-
-.admin-page .admin-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin: 25px 0 30px;
-}
-
-.admin-page .stat {
-    background: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 15px;
-    padding: 23px;
-}
-
-.admin-page .stat span {
-    display: block;
-    color: #777;
-    font-size: 13px;
-    margin-bottom: 12px;
-}
-
-.admin-page .stat strong {
-    font-size: 34px;
-    letter-spacing: -1px;
-}
-
-.admin-page .order-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 25px 0;
-}
-
-.admin-page .filter-btn {
-    background: #fff;
-    color: #333;
-    border: 1px solid #ddd;
-    border-radius: 9px;
-    padding: 11px 17px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.admin-page .filter-btn.active {
-    background: #171717;
-    color: #fff;
-    border-color: #171717;
-}
-
-.admin-page .order-card {
-    padding: 25px;
-}
-
-.admin-page .order-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 1px solid #eee;
-    padding-bottom: 17px;
-    margin-bottom: 18px;
-}
-
-.admin-page .order-head h3 {
-    font-size: 21px;
-    margin: 0;
-}
-
-.admin-page .order-badge {
-    background: #eee;
-    color: #333;
-    border-radius: 30px;
-    padding: 7px 12px;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-.admin-page .order-info {
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.admin-page .order-info p {
-    margin: 8px 0;
-}
-
-.admin-page .order-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 12px;
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid #eee;
-}
-
-.admin-page .order-controls label {
-    flex: 1 1 180px;
-}
-
-.admin-page .order-status {
-    display: block;
-    width: 100%;
-    margin-top: 8px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 9px;
-    background: #fafafa;
-}
-
-.admin-page .btn {
-    border-radius: 9px;
-    padding: 12px 18px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.admin-page .btn-dark {
-    background: #171717;
-    color: #fff;
-}
-
-.admin-page .btn-outline {
-    background: #fff;
-    color: #171717;
-    border: 1px solid #ccc;
-}
-
-.admin-page button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.admin-page .small-muted {
-    color: #777;
-    font-size: 13px;
-}
-
-@media (max-width: 650px) {
-    .admin-page .admin-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .admin-page .admin-top {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .admin-page .order-head {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .admin-page .order-controls {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .admin-page .order-controls .btn {
-        width: 100%;
-    }
-
-    .admin-page .admin-card {
-        padding: 19px;
-    }
-}
+.admin-page{background:#f5f5f5;color:#171717}.admin-wrap{max-width:1100px;padding-top:45px;padding-bottom:70px}.admin-page .page-hero{margin-bottom:35px}.admin-page .page-hero h1{font-size:clamp(38px,6vw,58px);letter-spacing:-2px}.admin-page .page-hero h1 span{color:#777}.admin-page .admin-card{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 5px 20px rgba(0,0,0,.035)}.admin-page .admin-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:25px}.admin-page .admin-top h2{font-size:30px;letter-spacing:-1px}.admin-page .admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:25px 0 30px}.admin-page .stat{background:#fff;border:1px solid #e8e8e8;border-radius:15px;padding:23px}.admin-page .stat span{display:block;color:#777;font-size:13px;margin-bottom:12px}.admin-page .stat strong{font-size:34px;letter-spacing:-1px}.admin-page .order-filters{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}.admin-page .filter-btn{background:#fff;color:#333;border:1px solid #ddd;border-radius:9px;padding:11px 17px;font-weight:600;cursor:pointer}.admin-page .filter-btn.active{background:#171717;color:#fff;border-color:#171717}.admin-page .order-card{padding:25px}.admin-page .order-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding-bottom:17px;margin-bottom:18px}.admin-page .order-head h3{font-size:21px;margin:0}.admin-page .order-badge{background:#eee;color:#333;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}.admin-page .order-info{line-height:1.7;overflow-wrap:anywhere}.admin-page .order-info p{margin:8px 0}.admin-page .order-controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid #eee}.admin-page .order-controls label{flex:1 1 180px}.admin-page .order-status{display:block;width:100%;margin-top:8px;padding:12px;border:1px solid #ddd;border-radius:9px;background:#fafafa}.admin-page .btn{border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer}.admin-page .btn-dark{background:#171717;color:#fff}.admin-page .btn-outline{background:#fff;color:#171717;border:1px solid #ccc}.admin-page button:disabled{opacity:.5;cursor:not-allowed}.admin-page .small-muted{color:#777;font-size:13px}
+@media(max-width:650px){.admin-page .admin-stats{grid-template-columns:1fr}.admin-page .admin-top{align-items:flex-start;flex-direction:column}.admin-page .order-head{align-items:flex-start;flex-direction:column}.admin-page .order-controls{align-items:stretch;flex-direction:column}.admin-page .order-controls .btn{width:100%}.admin-page .admin-card{padding:19px}}
 /* CONTACTO — NOVO DESIGN */
-
-.contact-layout {
-    align-items: start;
-    gap: 60px;
-    padding-bottom: 100px;
-}
-
-.contact-intro {
-    padding-top: 20px;
-}
-
-.contact-intro h2 {
-    font-size: clamp(32px, 5vw, 48px);
-    line-height: 1.08;
-    letter-spacing: -1.5px;
-    margin: 15px 0 20px;
-}
-
-.contact-intro > p:not(.eyebrow):not(.small-muted) {
-    color: #777;
-    line-height: 1.8;
-    max-width: 390px;
-}
-
-.contact-note {
-    margin-top: 35px;
-    padding: 24px;
-    background: #f3f3f3;
-    border-radius: 12px;
-    max-width: 390px;
-}
-
-.contact-note strong {
-    display: block;
-    margin-bottom: 15px;
-}
-
-.contact-note p {
-    color: #666;
-    margin: 10px 0;
-    font-size: 14px;
-}
-
-.contact-intro .small-muted {
-    margin-top: 25px;
-    max-width: 390px;
-    line-height: 1.7;
-}
-
-.contact-form {
-    background: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 16px;
-    padding: 32px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.04);
-}
-
-.form-heading {
-    margin-bottom: 28px;
-}
-
-.form-heading h2 {
-    font-size: 25px;
-    margin: 0 0 8px;
-}
-
-.form-heading p {
-    color: #888;
-    font-size: 14px;
-    margin: 0;
-}
-
-.contact-form label {
-    display: block;
-    margin-bottom: 20px;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.contact-form label span {
-    color: #999;
-    font-weight: 400;
-}
-
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-    display: block;
-    width: 100%;
-    margin-top: 9px;
-    padding: 15px;
-    border: 1px solid #dedede;
-    border-radius: 8px;
-    background: #fafafa;
-    color: #171717;
-    font: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: border-color .2s, background .2s;
-}
-
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-    border-color: #222;
-    background: #fff;
-}
-
-.contact-form textarea {
-    resize: vertical;
-    min-height: 130px;
-}
-
-.contact-form .btn-submit {
-    width: 100%;
-    min-height: 54px;
-    justify-content: center;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.contact-form .btn-submit:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-.form-result {
-    margin-top: 18px;
-    padding: 15px;
-    border-radius: 8px;
-    background: #f1f1f1;
-    color: #222;
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-@media (max-width: 700px) {
-    .contact-layout {
-        gap: 35px;
-        padding-bottom: 65px;
-    }
-
-    .contact-form {
-        padding: 22px;
-    }
-
-    .contact-intro h2 {
-        font-size: 34px;
-    }
-}
+.contact-layout{align-items:start;gap:60px;padding-bottom:100px}.contact-intro{padding-top:20px}.contact-intro h2{font-size:clamp(32px,5vw,48px);line-height:1.08;letter-spacing:-1.5px;margin:15px 0 20px}.contact-intro>p:not(.eyebrow):not(.small-muted){color:#777;line-height:1.8;max-width:390px}.contact-note{margin-top:35px;padding:24px;background:#f3f3f3;border-radius:12px;max-width:390px}.contact-note strong{display:block;margin-bottom:15px}.contact-note p{color:#666;margin:10px 0;font-size:14px}.contact-intro .small-muted{margin-top:25px;max-width:390px;line-height:1.7}.contact-form{background:#fff;border:1px solid #e8e8e8;border-radius:16px;padding:32px;box-shadow:0 12px 40px rgba(0,0,0,.04)}.form-heading{margin-bottom:28px}.form-heading h2{font-size:25px;margin:0 0 8px}.form-heading p{color:#888;font-size:14px;margin:0}.contact-form label{display:block;margin-bottom:20px;font-size:14px;font-weight:600}.contact-form label span{color:#999;font-weight:400}.contact-form input,.contact-form select,.contact-form textarea{display:block;width:100%;margin-top:9px;padding:15px;border:1px solid #dedede;border-radius:8px;background:#fafafa;color:#171717;font:inherit;font-size:14px;outline:none;transition:border-color .2s,background .2s}.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:#222;background:#fff}.contact-form textarea{resize:vertical;min-height:130px}.contact-form .btn-submit{width:100%;min-height:54px;justify-content:center;font-size:15px;cursor:pointer}.contact-form .btn-submit:disabled{opacity:.6;cursor:not-allowed}.form-result{margin-top:18px;padding:15px;border-radius:8px;background:#f1f1f1;color:#222;line-height:1.6;font-size:14px}
+@media(max-width:700px){.contact-layout{gap:35px;padding-bottom:65px}.contact-form{padding:22px}.contact-intro h2{font-size:34px}}
 /* POLÍTICA DE PRIVACIDADE */
-
-.privacy-page {
-    padding-bottom: 90px;
+.privacy-page{padding-bottom:90px}.privacy-intro{max-width:750px;margin:0 auto 45px;padding:25px 30px;background:#f3f3f3;border-radius:12px;color:#555;line-height:1.8}.privacy-content{max-width:850px;margin:0 auto}.privacy-item{display:grid;grid-template-columns:55px 1fr;gap:20px;padding:30px 0;border-bottom:1px solid #e8e8e8}.privacy-item>span{font-size:13px;color:#999;font-weight:600;padding-top:5px}.privacy-item h2{font-size:21px;margin:0 0 12px}.privacy-item p{color:#777;line-height:1.8;margin:0;font-size:15px}.privacy-contact{max-width:850px;margin:65px auto 0;padding:40px;background:#f3f3f3;border-radius:14px}.privacy-contact h2{font-size:27px;margin:0 0 10px}.privacy-contact p{color:#777;line-height:1.7;margin-bottom:24px}
+@media(max-width:600px){.privacy-page{padding-bottom:60px}.privacy-item{grid-template-columns:35px 1fr;gap:12px;padding:24px 0}.privacy-item h2{font-size:18px}.privacy-item p{font-size:14px}.privacy-intro,.privacy-contact{padding:22px}.privacy-contact{margin-top:40px}}
+/* COMPACTAÇÃO GLOBAL — TODAS AS PÁGINAS */
+.hero{padding-top:76px;padding-bottom:68px;min-height:0}
+.hero-note{margin-top:38px}
+.band-inner{min-height:105px;gap:20px}
+.section{padding-top:62px;padding-bottom:68px}
+.section-head{margin-bottom:25px}
+.service-card{min-height:190px;padding:20px}
+.service-card h3{margin:28px 0 8px}
+.dark-section{padding:62px 0}
+.dark-inner h2{margin-bottom:18px}
+.page-hero{padding-top:65px;padding-bottom:35px}
+.page-hero .lead{margin-top:16px}
+.detail-list{padding-bottom:55px}
+.detail{gap:35px;padding:28px 0}
+.detail h2{font-size:27px;margin-bottom:8px}
+.detail ul{margin:12px 0 18px}
+.note-box{padding:25px;margin-bottom:55px}
+.project-grid{gap:16px}
+.project-art{height:210px;padding:18px}
+.project .eyebrow{margin:16px 0 6px}
+.disclaimer{padding-bottom:45px}
+.about-layout{gap:45px;padding:15px 0 65px}
+.about-layout p{margin:10px 0}
+.contact-layout{gap:40px;padding-bottom:65px}
+.contact-intro{padding-top:5px}
+.contact-note{margin-top:20px;padding:18px}
+.contact-intro .small-muted{margin-top:15px}
+.contact-form{padding:24px}
+.form-heading{margin-bottom:18px}
+.contact-form label{margin-bottom:13px}
+.contact-form input,.contact-form select,.contact-form textarea{padding:12px;margin-top:6px}
+.legal{padding-top:60px;padding-bottom:65px}
+.legal h1{margin-bottom:30px}
+.legal h2{margin-top:24px}
+.legal p{line-height:1.7;margin:9px 0}
+.privacy-page{padding-bottom:55px}
+.privacy-intro{margin-bottom:25px;padding:18px 22px}
+.privacy-item{padding:20px 0}
+.privacy-contact{margin-top:35px;padding:25px}
+.admin-wrap{padding-top:20px;padding-bottom:50px}
+.admin-page .page-hero{margin-bottom:20px}
+.admin-page .admin-stats{margin:15px 0 20px}
+.admin-page .admin-card{padding:20px}
+.footer{padding:24px 0}
+@media(max-width:760px){
+.hero{padding-top:62px;padding-bottom:52px}
+.hero-note{margin-top:30px}
+.section{padding:48px 0}
+.section-head{margin-bottom:20px;gap:15px}
+.service-card{min-height:165px;padding:16px}
+.service-card h3{margin-top:22px}
+.band-inner{padding:20px 0;min-height:0}
+.dark-section{padding:48px 0}
+.page-hero{padding-top:52px;padding-bottom:28px}
+.detail{padding:22px 0;gap:8px}
+.about-layout,.contact-layout{gap:22px;padding-bottom:48px}
+.project-grid{gap:22px}
+.project-art{height:190px}
+.legal{padding-top:45px;padding-bottom:50px}
+.contact-form{padding:20px}
 }
-
-.privacy-intro {
-    max-width: 750px;
-    margin: 0 auto 45px;
-    padding: 25px 30px;
-    background: #f3f3f3;
-    border-radius: 12px;
-    color: #555;
-    line-height: 1.8;
-}
-
-.privacy-content {
-    max-width: 850px;
-    margin: 0 auto;
-}
-
-.privacy-item {
-    display: grid;
-    grid-template-columns: 55px 1fr;
-    gap: 20px;
-    padding: 30px 0;
-    border-bottom: 1px solid #e8e8e8;
-}
-
-.privacy-item > span {
-    font-size: 13px;
-    color: #999;
-    font-weight: 600;
-    padding-top: 5px;
-}
-
-.privacy-item h2 {
-    font-size: 21px;
-    margin: 0 0 12px;
-}
-
-.privacy-item p {
-    color: #777;
-    line-height: 1.8;
-    margin: 0;
-    font-size: 15px;
-}
-
-.privacy-contact {
-    max-width: 850px;
-    margin: 65px auto 0;
-    padding: 40px;
-    background: #f3f3f3;
-    border-radius: 14px;
-}
-
-.privacy-contact h2 {
-    font-size: 27px;
-    margin: 0 0 10px;
-}
-
-.privacy-contact p {
-    color: #777;
-    line-height: 1.7;
-    margin-bottom: 24px;
-}
-
-@media (max-width: 600px) {
-    .privacy-page {
-        padding-bottom: 60px;
-    }
-
-    .privacy-item {
-        grid-template-columns: 35px 1fr;
-        gap: 12px;
-        padding: 24px 0;
-    }
-
-    .privacy-item h2 {
-        font-size: 18px;
-    }
-
-    .privacy-item p {
-        font-size: 14px;
-    }
-
-    .privacy-intro,
-    .privacy-contact {
-        padding: 22px;
-    }
-
-    .privacy-contact {
-        margin-top: 40px;
-    }
+@media(max-width:420px){
+.service-card{min-height:150px}
+.actions .btn{width:auto}
+.project-art{height:180px}
+.wrap{width:calc(100% - 36px)}
 }
