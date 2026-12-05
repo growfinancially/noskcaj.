@@ -860,3 +860,15 @@ body{
  .section{padding:52px 0!important}
  .contact-form{padding:21px!important}
 }
+
+
+/* ===== FUNDO MAIS SOFISTICADO ===== */
+html{background:#292f36!important}
+body{
+ background:
+  radial-gradient(ellipse 75% 42% at 50% -8%,rgba(190,201,213,.13),transparent 72%),
+  radial-gradient(ellipse 42% 34% at 100% 38%,rgba(133,148,164,.075),transparent 75%),
+  radial-gradient(ellipse 38% 30% at 0% 72%,rgba(145,157,170,.055),transparent 78%),
+  linear-gradient(155deg,#30363e 0%,#353c44 38%,#2d333b 72%,#292f36 100%)!important;
+ background-attachment:fixed!important;
+}
