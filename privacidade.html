@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -13,34 +14,113 @@
     <a class="btn btn-outline btn-small" href="index.html">Voltar ao site ↗</a>
 </header>
 
-<main class="wrap">
+<main class="wrap privacy-page">
     <section class="page-hero">
         <p class="eyebrow">INFORMAÇÃO LEGAL</p>
-        <h1>Política de<br><span>privacidade.</span></h1>
-        <p class="lead">Como tratamos os dados enviados através da noskcaj.</p>
+        <h1>A tua privacidade<br>é <span>importante.</span></h1>
+        <p class="lead">
+            Nesta página explicamos como são tratados os dados
+            enviados através da noskcaj.
+        </p>
     </section>
 
-    <section class="admin-card">
-        <h2>1. Dados recolhidos</h2>
-        <p>Quando envias um pedido através do formulário, podemos recolher o teu nome, email, nome do negócio, serviço pretendido e mensagem.</p>
+    <section class="privacy-intro">
+        <p>
+            A noskcaj procura tratar os dados pessoais com responsabilidade,
+            transparência e apenas para as finalidades necessárias.
+        </p>
+    </section>
 
-        <h2>2. Finalidade</h2>
-        <p>Os dados são utilizados para analisar os pedidos, compreender as necessidades dos clientes e responder aos contactos.</p>
+    <section class="privacy-content">
+        <article class="privacy-item">
+            <span>01</span>
+            <div>
+                <h2>Dados recolhidos</h2>
+                <p>
+                    Quando envias um pedido através do formulário, podemos
+                    recolher o teu nome, email, nome do negócio, serviço
+                    pretendido e mensagem.
+                </p>
+            </div>
+        </article>
 
-        <h2>3. Armazenamento</h2>
-        <p>Os pedidos são guardados numa base de dados gerida através do Supabase, com medidas de segurança e controlo de acesso.</p>
+        <article class="privacy-item">
+            <span>02</span>
+            <div>
+                <h2>Finalidade</h2>
+                <p>
+                    Os dados são utilizados para analisar os pedidos,
+                    compreender as necessidades dos clientes e responder
+                    aos contactos.
+                </p>
+            </div>
+        </article>
 
-        <h2>4. Acesso aos dados</h2>
-        <p>O acesso aos pedidos é limitado à administração autorizada da noskcaj. Não publiques informações pessoais que não sejam necessárias para o teu pedido.</p>
+        <article class="privacy-item">
+            <span>03</span>
+            <div>
+                <h2>Armazenamento</h2>
+                <p>
+                    Os pedidos são guardados numa base de dados gerida
+                    através do Supabase, com medidas de segurança e
+                    controlo de acesso.
+                </p>
+            </div>
+        </article>
 
-        <h2>5. Conservação e eliminação</h2>
-        <p>Os dados são conservados apenas durante o período necessário para gerir os pedidos e cumprir obrigações aplicáveis. Podes solicitar informações ou a eliminação dos teus dados através dos canais de contacto disponibilizados pela noskcaj.</p>
+        <article class="privacy-item">
+            <span>04</span>
+            <div>
+                <h2>Acesso aos dados</h2>
+                <p>
+                    O acesso aos pedidos é limitado à administração
+                    autorizada da noskcaj. Não publiques informações
+                    pessoais que não sejam necessárias para o teu pedido.
+                </p>
+            </div>
+        </article>
 
-        <h2>6. Segurança</h2>
-        <p>São utilizadas regras de acesso à base de dados para limitar quem pode consultar ou alterar os pedidos.</p>
+        <article class="privacy-item">
+            <span>05</span>
+            <div>
+                <h2>Conservação e eliminação</h2>
+                <p>
+                    Os dados são conservados apenas durante o período
+                    necessário para gerir os pedidos e cumprir obrigações
+                    aplicáveis. Podes solicitar informações ou a eliminação
+                    dos teus dados através dos canais de contacto
+                    disponibilizados pela noskcaj.
+                </p>
+            </div>
+        </article>
 
-        <h2>7. Alterações</h2>
-        <p>Esta política poderá ser atualizada quando necessário.</p>
+        <article class="privacy-item">
+            <span>06</span>
+            <div>
+                <h2>Segurança</h2>
+                <p>
+                    São utilizadas regras de acesso à base de dados
+                    para limitar quem pode consultar ou alterar os pedidos.
+                </p>
+            </div>
+        </article>
+
+        <article class="privacy-item">
+            <span>07</span>
+            <div>
+                <h2>Alterações</h2>
+                <p>
+                    Esta política poderá ser atualizada quando necessário.
+                    A versão mais recente estará sempre disponível nesta página.
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <section class="privacy-contact">
+        <h2>Tens alguma dúvida?</h2>
+        <p>Entra em contacto connosco através da página de contacto.</p>
+        <a class="btn btn-dark" href="contacto.html">Contactar a noskcaj ↗</a>
     </section>
 </main>
 
@@ -48,8 +128,12 @@
     <div class="wrap footer-inner">
         <a class="brand" href="index.html">noskcaj<span>.</span></a>
         <p>Estúdio digital independente · Portugal</p>
-        <small>© 2026 noskcaj.</small>
+        <small>© <span id="year"></span> noskcaj.</small>
     </div>
 </footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
