@@ -681,3 +681,49 @@ h1,h2,h3,h4,.brand,.band-inner strong{
  .service-card{animation-duration:.5s}
  .hero h1{letter-spacing:-2px!important}
 }
+
+
+/* AJUSTE FINAL: O AMARELO FICA EXCLUSIVAMENTE NOS BOTÕES */
+.brand span,
+.eyebrow,
+.number,
+.card-arrow,
+.band-inner>span,
+.hero h1 span,
+.page-hero h1 span,
+.legal h1 span,
+.text-link,
+.dot,
+.privacy-item>span,
+.privacy-ack a,
+.admin-page .admin-stats .stat strong,
+.admin-page .page-hero h1 span{
+ color:#d0d4d8!important;
+}
+.dot{
+ background:#aeb5bc!important;
+ box-shadow:0 0 0 5px rgba(174,181,188,.12)!important;
+}
+.text-link{border-color:#aeb5bc!important}
+.privacy-ack a{text-decoration-color:#aeb5bc}
+:focus-visible{outline-color:#aeb5bc!important}
+
+/* Amarelo reservado às superfícies dos botões */
+.nav-cta,
+.btn-dark,
+.btn-white,
+.filter-btn.active,
+.filter-btn:hover,
+.admin-page .filter-btn.active,
+.admin-page .filter-btn:hover{
+ background:#e4bd36!important;
+ border-color:#e4bd36!important;
+ color:#25292e!important;
+}
+.nav-cta:hover,
+.btn-dark:hover,
+.btn-white:hover{
+ background:#f2d45d!important;
+ border-color:#f2d45d!important;
+ color:#25292e!important;
+}
