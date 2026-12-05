@@ -86,11 +86,16 @@
                     placeholder="Explica-nos o que precisas e o que gostarias de alcançar..."></textarea>
             </label>
 
+            <label class="privacy-ack">
+                <input type="checkbox" name="privacy_ack" required>
+                <span>Confirmo que li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
+            </label>
+
             <button class="btn btn-dark btn-submit" type="submit">
                 Enviar pedido <span>↗</span>
             </button>
 
-            <div id="form-result" class="form-result" hidden></div>
+            <div id="form-result" class="form-result" role="status" aria-live="polite" hidden></div>
         </form>
     </section>
 </main>
