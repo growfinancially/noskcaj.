@@ -276,7 +276,7 @@ body{background:#fafafa;color:#25232b;font-family:'DM Sans',Arial,sans-serif;let
 
 
 /* AJUSTE PEDIDO: MENOS ESPAÇO E TEXTO A NEGRITO */
-*{font-weight:700!important}
+
 body{line-height:1.28!important}
 p{line-height:1.35!important;margin-top:6px!important;margin-bottom:8px!important}
 .hero{padding-top:48px!important;padding-bottom:38px!important}
@@ -307,3 +307,11 @@ p{line-height:1.35!important;margin-top:6px!important;margin-bottom:8px!importan
 .privacy-contact{margin-top:22px!important;padding:18px!important}
 .footer{padding:16px 0!important}
 @media(max-width:760px){.hero{padding-top:38px!important;padding-bottom:30px!important}.section{padding:30px 0!important}.page-hero{padding-top:32px!important;padding-bottom:16px!important}.service-card{padding:14px!important}.about-layout,.contact-layout{gap:16px!important;padding-bottom:28px!important}.contact-form{padding:15px!important}.dark-section{padding:32px 0!important}}
+
+
+/* ACESSIBILIDADE E LEGIBILIDADE */
+:focus-visible{outline:3px solid #8a70df;outline-offset:3px}
+button:disabled{opacity:.65;cursor:wait}
+.privacy-ack{display:flex!important;grid-template-columns:auto 1fr;align-items:flex-start;gap:10px!important;font-size:12px!important;line-height:1.5}
+.privacy-ack input[type="checkbox"]{width:17px!important;height:17px;flex:0 0 17px;margin:2px 0 0!important;accent-color:#7050c8}
+.privacy-ack a{color:#5636a8;text-decoration:underline;text-underline-offset:3px}
