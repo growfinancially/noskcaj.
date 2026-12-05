@@ -320,3 +320,63 @@ button:disabled{opacity:.65;cursor:wait}
 /* Ações claras nos cartões da página inicial */
 .card-action{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:9px 12px;border:1px solid #7050c8;color:#5636a8;font-size:12px;font-weight:700;letter-spacing:.1px}
 .service-card:hover .card-action{background:#7050c8;color:#fff}
+
+
+/* AJUSTE VISUAL: TÍTULOS, PESO DA LETRA E ROXO VINHO */
+:root{
+ --purple:#552047;
+ --purple-dark:#3f1636;
+ --purple-light:#f1e8ef;
+}
+body{font-weight:600}
+p,li,label,input,select,textarea,button,.nav,.footer-inner,.eyebrow,.number,.small-muted{font-weight:600}
+h1,h2,h3,h4,strong,.brand{font-weight:800}
+.hero h1{font-size:clamp(38px,5.2vw,62px)!important;letter-spacing:-3px!important;line-height:1.08!important}
+.page-hero h1,.legal h1{font-size:clamp(36px,4.8vw,60px)!important;letter-spacing:-2.8px!important;line-height:1.08!important}
+.hero h1 span,.page-hero h1 span,.legal h1 span{color:#552047}
+.eyebrow,.number,.text-link,.card-arrow{color:#552047}
+.nav>a.active,.nav>a:hover,.footer-inner a:hover{color:#552047}
+.nav-cta,.btn-dark,.filter-btn.active,.filter-btn:hover{background:#3f1636;border-color:#3f1636}
+.nav-cta:hover,.btn-dark:hover{background:#2d1027;border-color:#2d1027}
+.btn-light:hover,.btn-outline:hover{background:#f1e8ef;border-color:#c9aebe;color:#3f1636}
+.dot{background:#552047}
+.card-action{border-color:#552047;color:#3f1636}
+.service-card:hover .card-action{background:#3f1636;color:#fff}
+.privacy-ack input[type="checkbox"]{accent-color:#552047}
+:focus-visible{outline-color:#7b456b}
+.admin-page .admin-stats .stat strong{color:#3f1636}
+.admin-page .filter-btn:hover,.admin-page .filter-btn.active{background:#3f1636;border-color:#3f1636}
+.admin-page .order-badge{background:#f1e8ef;color:#3f1636}
+
+/* SERVIÇOS EM GRELHA 2 × 2 */
+.page-hero + .section .service-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:16px!important;
+ border:0!important;
+}
+.page-hero + .section .service-card{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ min-height:100%!important;
+ padding:22px!important;
+ border:1px solid #ded5dd!important;
+ background:#fff!important;
+}
+.page-hero + .section .service-card h3{margin:18px 0 8px!important}
+.page-hero + .section .service-card p{margin:0 0 10px!important}
+.page-hero + .section .service-card ul{padding-left:19px;margin:8px 0 20px;line-height:1.7}
+.page-hero + .section .service-card .btn{margin-top:auto;max-width:100%;font-size:12px;padding-inline:14px}
+@media(max-width:760px){
+ .hero h1{font-size:clamp(34px,7vw,48px)!important;letter-spacing:-2px!important}
+ .page-hero h1,.legal h1{font-size:clamp(33px,6.5vw,46px)!important;letter-spacing:-1.8px!important}
+ .page-hero + .section .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .page-hero + .section .service-card{padding:15px!important}
+ .page-hero + .section .service-card h3{font-size:17px;margin-top:14px!important}
+ .page-hero + .section .service-card ul{font-size:12px;padding-left:16px}
+ .page-hero + .section .service-card .btn{width:100%;min-height:44px;padding:8px 6px;font-size:11px}
+}
+@media(max-width:380px){
+ .page-hero + .section .service-grid{grid-template-columns:1fr!important}
+}
