@@ -89,4 +89,24 @@ document.addEventListener("DOMContentLoaded", () => {
         button.innerHTML = 'Enviar pedido <span>↗</span>';
         result.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+    const scene = document.querySelector(".hero-visual");
+    if (scene && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const objects = scene.querySelectorAll("[data-depth]");
+      let frame = 0;
+      scene.addEventListener("pointermove", event => {
+        const rect=scene.getBoundingClientRect(), x=(event.clientX-rect.left)/rect.width-.5, y=(event.clientY-rect.top)/rect.height-.5;
+        cancelAnimationFrame(frame);
+        frame=requestAnimationFrame(()=>{
+          objects.forEach(object=>{const depth=Number(object.dataset.depth||10);object.style.translate=`${x*depth}px ${y*depth}px`;});
+          scene.style.transform=`perspective(1000px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`;
+        });
+      });
+      scene.addEventListener("pointerleave",()=>{scene.style.transform="";objects.forEach(object=>object.style.translate="");});
+    }
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const items=document.querySelectorAll(".service-card,.project,.detail,.contact-form");
+      items.forEach(item=>item.classList.add("reveal-ready"));
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("revealed");observer.unobserve(entry.target);}}),{threshold:.12});
+      items.forEach(item=>observer.observe(item));
+    }
 });
