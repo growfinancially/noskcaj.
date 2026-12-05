@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("project-form");
     const result = document.getElementById("form-result");
 
-    if (!form || !result) return;
+    if (form && result) {
 
     const params = new URLSearchParams(location.search);
     const wanted = params.get("servico");
@@ -89,6 +89,8 @@ document.addEventListener("DOMContentLoaded", () => {
         button.innerHTML = 'Enviar pedido <span>↗</span>';
         result.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+    }
+
     const scene = document.querySelector(".hero-visual");
     if (scene && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const objects = scene.querySelectorAll("[data-depth]");
