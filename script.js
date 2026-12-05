@@ -96,14 +96,24 @@ document.addEventListener("DOMContentLoaded", () => {
       const objects = scene.querySelectorAll("[data-depth]");
       let frame = 0;
       scene.addEventListener("pointermove", event => {
-        const rect=scene.getBoundingClientRect(), x=(event.clientX-rect.left)/rect.width-.5, y=(event.clientY-rect.top)/rect.height-.5;
+        const rect=scene.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width-.5;
+        const y=(event.clientY-rect.top)/rect.height-.5;
         cancelAnimationFrame(frame);
         frame=requestAnimationFrame(()=>{
-          objects.forEach(object=>{const depth=Number(object.dataset.depth||10);object.style.translate=`${x*depth}px ${y*depth}px`;});
-          scene.style.transform=`perspective(1000px) rotateX(${-y*5}deg) rotateY(${x*6}deg)`;
+          objects.forEach(object=>{
+            const depth=Number(object.dataset.depth||10);
+            object.style.translate=`${x*depth}px ${y*depth}px`;
+          });
+          const sculpture=scene.querySelector(".metal-sculpture");
+          if(sculpture) sculpture.style.transform=`translate(calc(-50% + ${x*10}px),calc(-50% + ${y*10}px)) rotateX(${-y*13-13}deg) rotateY(${x*18-22}deg)`;
         });
       });
-      scene.addEventListener("pointerleave",()=>{scene.style.transform="";objects.forEach(object=>object.style.translate="");});
+      scene.addEventListener("pointerleave",()=>{
+        scene.querySelectorAll("[data-depth]").forEach(object=>object.style.translate="");
+        const sculpture=scene.querySelector(".metal-sculpture");
+        if(sculpture) sculpture.style.transform="";
+      });
     }
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const items=document.querySelectorAll(".service-card,.project,.detail,.contact-form");
