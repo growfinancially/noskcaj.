@@ -81,3 +81,29 @@
 .project-art{height:180px}
 .wrap{width:calc(100% - 36px)}
 }
+/* VISUAL MINIMALISTA — ÁREA PÚBLICA */
+body:not(.admin-page){line-height:1.5}
+body:not(.admin-page) .hero{padding-top:82px;padding-bottom:58px}
+body:not(.admin-page) .hero-note{margin-top:28px}
+body:not(.admin-page) .eyebrow{letter-spacing:1.5px;margin-bottom:14px}
+body:not(.admin-page) .lead{font-size:16px;line-height:1.55;margin:18px 0 22px;max-width:560px}
+body:not(.admin-page) .section{padding-top:55px;padding-bottom:58px}
+body:not(.admin-page) .section-head{margin-bottom:22px}
+body:not(.admin-page) .section-head h2{font-size:clamp(30px,4vw,43px)}
+body:not(.admin-page) .service-card{min-height:165px;padding:18px;border-radius:4px;box-shadow:none}
+body:not(.admin-page) .service-card:hover{transform:translateY(-2px);box-shadow:none}
+body:not(.admin-page) .service-card h3{margin:24px 0 7px;font-size:19px}
+body:not(.admin-page) .service-card p,body:not(.admin-page) .project p,body:not(.admin-page) .about-layout p{font-size:13px;line-height:1.6}
+body:not(.admin-page) .band-inner{min-height:95px}
+body:not(.admin-page) .dark-section{padding:48px 0}
+body:not(.admin-page) .dark-inner h2{font-size:clamp(34px,4.5vw,52px);margin-bottom:15px}
+body:not(.admin-page) .page-hero{padding-top:58px;padding-bottom:28px}
+body:not(.admin-page) .page-hero h1{font-size:clamp(40px,5.5vw,66px);letter-spacing:-3px}
+body:not(.admin-page) .project-art{height:185px}
+body:not(.admin-page) .contact-layout{gap:32px;padding-bottom:55px}
+body:not(.admin-page) .contact-form{padding:22px;border-radius:8px;box-shadow:none}
+body:not(.admin-page) .contact-form label{margin-bottom:12px}
+body:not(.admin-page) .contact-form input,body:not(.admin-page) .contact-form select,body:not(.admin-page) .contact-form textarea{padding:12px;border-radius:5px}
+body:not(.admin-page) .footer{padding:22px 0}
+body:not(.admin-page) .footer-inner{gap:14px}
+@media(max-width:760px){body:not(.admin-page) .hero{padding-top:58px;padding-bottom:45px}body:not(.admin-page) .section{padding:42px 0}body:not(.admin-page) .page-hero{padding-top:45px;padding-bottom:22px}body:not(.admin-page) .service-card{min-height:145px}body:not(.admin-page) .contact-form{padding:18px}}
