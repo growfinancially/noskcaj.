@@ -881,3 +881,51 @@ body{
  background-image:none!important;
  background-attachment:initial!important;
 }
+
+
+/* ===== IDENTIDADE NOSKCAJ — ACENTO ROXO ===== */
+:root{
+ --brand-accent:#2E1065;
+ --brand-accent-hover:#48208A;
+}
+.nav-cta,
+.btn-dark,
+.btn-white,
+.filter-btn.active,
+.filter-btn:hover,
+.admin-page .filter-btn.active,
+.admin-page .filter-btn:hover{
+ background:var(--brand-accent)!important;
+ border-color:var(--brand-accent)!important;
+ color:#fff!important;
+}
+.nav-cta:hover,
+.btn-dark:hover,
+.btn-white:hover{
+ background:var(--brand-accent-hover)!important;
+ border-color:var(--brand-accent-hover)!important;
+ color:#fff!important;
+}
+.brand span,
+.eyebrow,
+.number,
+.card-arrow,
+.band-inner>span,
+.hero h1 span,
+.page-hero h1 span,
+.legal h1 span,
+.text-link,
+.privacy-item>span,
+.privacy-ack a,
+.admin-page .admin-stats .stat strong,
+.admin-page .page-hero h1 span,
+.dot,
+.card-action{
+ color:#B9A2E8!important;
+}
+.dot{background:#B9A2E8!important;box-shadow:0 0 0 5px rgba(185,162,232,.13)!important}
+.text-link{border-color:#B9A2E8!important}
+.privacy-ack a{text-decoration-color:#B9A2E8!important}
+.card-action{border-color:#B9A2E8!important}
+.service-card:hover .card-action{background:#2E1065!important;color:#fff!important}
+:focus-visible{outline-color:#B9A2E8!important}
